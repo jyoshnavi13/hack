@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Response System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Background Element -->
+        <div class="bg-shape"></div>
+
+        <!-- 1st page login at the top section add the app logo, title emergency response system, email id, password, login button -->
+        <section id="login-page" class="page active view-container glass-panel">
+            <div class="login-header">
+                <img src="logo.png" alt="App Logo" class="app-logo" id="app-logo-img">
+                <h1>Emergency Response<br>System</h1>
+                <p>Hospitality Crises Coordination</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email"><i class="fa-solid fa-envelope"></i> Email ID</label>
+                    <input type="email" id="email" required placeholder="manager@hotel.com">
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+        </section>
+
+        <!-- 2nd page dashboard welcome message, send emergency alert, report incident, view emergency status, contact emergency team -->
+        <!-- title emergency alert, next 4 large buttons fire emergency, medical emergency, security threat, general emergency after pressed open incident form -->
+        <section id="dashboard-page" class="page view-container">
+            <header class="app-header glass-panel">
+                <div class="header-content">
+                    <img src="logo.png" alt="Logo" class="app-logo-small">
+                    <h2>Dashboard</h2>
+                </div>
+                <button id="logout-btn" class="btn btn-icon"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </header>
+
+            <div class="content dashboard-content">
+                <div class="welcome-card glass-panel">
+                    <h3>Welcome back, Responder</h3>
+                    <p>Status: All systems operational.</p>
+                </div>
+
+                <h3 class="section-title">Emergency Alert</h3>
+                <div class="emergency-grid">
+                    <button class="btn-emergency grid-item" data-type="Fire Emergency">
+                        <div class="icon-pulse fire-theme"><i class="fa-solid fa-fire"></i></div>
+                        <span>Fire Emergency</span>
+                    </button>
+                    <button class="btn-emergency grid-item" data-type="Medical Emergency">
+                        <div class="icon-pulse medical-theme"><i class="fa-solid fa-notes-medical"></i></div>
+                        <span>Medical Emergency</span>
+                    </button>
+                    <button class="btn-emergency grid-item" data-type="Security Threat">
+                        <div class="icon-pulse security-theme"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span>Security Threat</span>
+                    </button>
+                    <button class="btn-emergency grid-item" data-type="General Emergency">
+                        <div class="icon-pulse general-theme"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <span>General Emergency</span>
+                    </button>
+                </div>
+
+                <div class="action-list glass-panel mt-4">
+                    <button class="btn btn-nav btn-block" onclick="app.showPage('report-page')">
+                        <i class="fa-solid fa-bell"></i> Send Emergency Alert
+                    </button>
+                    <button class="btn btn-nav btn-block" onclick="app.showPage('report-page')">
+                        <i class="fa-solid fa-file-signature"></i> Report Incident
+                    </button>
+                    <button class="btn btn-nav btn-block" onclick="app.showPage('management-page')">
+                        <i class="fa-solid fa-clipboard-list"></i> View Emergency Status
+                    </button>
+                    <button class="btn btn-nav btn-block">
+                        <i class="fa-solid fa-headset"></i> Contact Emergency Team
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- at 4 title report emergency, form fields, emergency type, location, description, reporter name, after submit button.after submitted send alert to dash board -->
+        <section id="report-page" class="page view-container glass-panel">
+            <header class="page-header">
+                <button class="btn btn-icon back-btn" onclick="app.showPage('dashboard-page')"><i
+                        class="fa-solid fa-arrow-left"></i></button>
+                <h2>Report Emergency</h2>
+            </header>
+            <form id="report-form" class="mt-4">
+                <div class="form-group">
+                    <label for="emergency-type">Emergency Type</label>
+                    <select id="emergency-type" required>
+                        <option value="Fire Emergency">Fire Emergency</option>
+                        <option value="Medical Emergency">Medical Emergency</option>
+                        <option value="Security Threat">Security Threat</option>
+                        <option value="General Emergency">General Emergency</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="location">Location <span id="location-status" class="text-muted" style="font-size: 0.8em; margin-left: 8px;"></span></label>
+                    <input type="text" id="location" required placeholder="e.g. Lobby, Room 302">
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" required
+                        placeholder="Briefly describe the situation..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="reporter-name">Reporter Name</label>
+                    <input type="text" id="reporter-name" required placeholder="Jane Doe">
+                </div>
+                <button type="submit" class="btn btn-danger btn-block mt-4"><i class="fa-solid fa-paper-plane"></i>
+                    Submit Alert</button>
+            </form>
+        </section>
+
+        <!-- at 5 title:emergency management dash baoard,table columns:emergency type,location,time,status.example row.add button mark as resolved -->
+        <section id="management-page" class="page view-container glass-panel-large">
+            <header class="page-header">
+                <button class="btn btn-icon back-btn" onclick="app.showPage('dashboard-page')"><i
+                        class="fa-solid fa-arrow-left"></i></button>
+                <h2>Emergency Management Dashboard</h2>
+            </header>
+            <div class="table-responsive mt-4">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Emergency Type</th>
+                            <th>Location</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emergency-table-body">
+                        <!-- rows inserted via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-check"></i> <span id="toast-message">Action successful</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
